@@ -3,6 +3,7 @@
 package io.stigg.models.v1beta.customers.entities
 
 import io.stigg.core.http.Headers
+import io.stigg.core.http.QueryParams
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -13,6 +14,7 @@ internal class EntityRetrieveParamsTest {
         EntityRetrieveParams.builder()
             .id("id")
             .entityId("x")
+            .resourceId("resourceId")
             .xAccountId("X-ACCOUNT-ID")
             .xEnvironmentId("X-ENVIRONMENT-ID")
             .build()
@@ -34,6 +36,7 @@ internal class EntityRetrieveParamsTest {
             EntityRetrieveParams.builder()
                 .id("id")
                 .entityId("x")
+                .resourceId("resourceId")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .build()
@@ -56,5 +59,31 @@ internal class EntityRetrieveParamsTest {
         val headers = params._headers()
 
         assertThat(headers).isEqualTo(Headers.builder().build())
+    }
+
+    @Test
+    fun queryParams() {
+        val params =
+            EntityRetrieveParams.builder()
+                .id("id")
+                .entityId("x")
+                .resourceId("resourceId")
+                .xAccountId("X-ACCOUNT-ID")
+                .xEnvironmentId("X-ENVIRONMENT-ID")
+                .build()
+
+        val queryParams = params._queryParams()
+
+        assertThat(queryParams)
+            .isEqualTo(QueryParams.builder().put("resourceId", "resourceId").build())
+    }
+
+    @Test
+    fun queryParamsWithoutOptionalFields() {
+        val params = EntityRetrieveParams.builder().id("id").entityId("x").build()
+
+        val queryParams = params._queryParams()
+
+        assertThat(queryParams).isEqualTo(QueryParams.builder().build())
     }
 }

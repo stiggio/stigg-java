@@ -15,6 +15,7 @@ class EntityRetrieveParams
 private constructor(
     private val id: String,
     private val entityId: String?,
+    private val resourceId: String?,
     private val xAccountId: String?,
     private val xEnvironmentId: String?,
     private val additionalHeaders: Headers,
@@ -24,6 +25,12 @@ private constructor(
     fun id(): String = id
 
     fun entityId(): Optional<String> = Optional.ofNullable(entityId)
+
+    /**
+     * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+     * customer's tree.
+     */
+    fun resourceId(): Optional<String> = Optional.ofNullable(resourceId)
 
     fun xAccountId(): Optional<String> = Optional.ofNullable(xAccountId)
 
@@ -55,6 +62,7 @@ private constructor(
 
         private var id: String? = null
         private var entityId: String? = null
+        private var resourceId: String? = null
         private var xAccountId: String? = null
         private var xEnvironmentId: String? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
@@ -64,6 +72,7 @@ private constructor(
         internal fun from(entityRetrieveParams: EntityRetrieveParams) = apply {
             id = entityRetrieveParams.id
             entityId = entityRetrieveParams.entityId
+            resourceId = entityRetrieveParams.resourceId
             xAccountId = entityRetrieveParams.xAccountId
             xEnvironmentId = entityRetrieveParams.xEnvironmentId
             additionalHeaders = entityRetrieveParams.additionalHeaders.toBuilder()
@@ -76,6 +85,15 @@ private constructor(
 
         /** Alias for calling [Builder.entityId] with `entityId.orElse(null)`. */
         fun entityId(entityId: Optional<String>) = entityId(entityId.getOrNull())
+
+        /**
+         * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+         * customer's tree.
+         */
+        fun resourceId(resourceId: String?) = apply { this.resourceId = resourceId }
+
+        /** Alias for calling [Builder.resourceId] with `resourceId.orElse(null)`. */
+        fun resourceId(resourceId: Optional<String>) = resourceId(resourceId.getOrNull())
 
         fun xAccountId(xAccountId: String?) = apply { this.xAccountId = xAccountId }
 
@@ -202,6 +220,7 @@ private constructor(
             EntityRetrieveParams(
                 checkRequired("id", id),
                 entityId,
+                resourceId,
                 xAccountId,
                 xEnvironmentId,
                 additionalHeaders.build(),
@@ -225,7 +244,13 @@ private constructor(
             }
             .build()
 
-    override fun _queryParams(): QueryParams = additionalQueryParams
+    override fun _queryParams(): QueryParams =
+        QueryParams.builder()
+            .apply {
+                resourceId?.let { put("resourceId", it) }
+                putAll(additionalQueryParams)
+            }
+            .build()
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -235,6 +260,7 @@ private constructor(
         return other is EntityRetrieveParams &&
             id == other.id &&
             entityId == other.entityId &&
+            resourceId == other.resourceId &&
             xAccountId == other.xAccountId &&
             xEnvironmentId == other.xEnvironmentId &&
             additionalHeaders == other.additionalHeaders &&
@@ -245,6 +271,7 @@ private constructor(
         Objects.hash(
             id,
             entityId,
+            resourceId,
             xAccountId,
             xEnvironmentId,
             additionalHeaders,
@@ -252,5 +279,5 @@ private constructor(
         )
 
     override fun toString() =
-        "EntityRetrieveParams{id=$id, entityId=$entityId, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "EntityRetrieveParams{id=$id, entityId=$entityId, resourceId=$resourceId, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

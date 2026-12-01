@@ -30,6 +30,7 @@ internal class EntitlementServiceTest {
             entitlementService.upsert(
                 EntitlementUpsertParams.builder()
                     .id("id")
+                    .resourceId("resourceId")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .addEntityEntitlement(

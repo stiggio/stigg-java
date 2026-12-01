@@ -30,6 +30,7 @@ internal class AssignmentServiceTest {
             assignmentService.upsert(
                 AssignmentUpsertParams.builder()
                     .id("id")
+                    .resourceId("resourceId")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .addAssignment(

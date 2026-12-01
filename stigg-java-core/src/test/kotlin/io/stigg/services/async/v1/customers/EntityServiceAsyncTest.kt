@@ -23,6 +23,7 @@ internal class EntityServiceAsyncTest {
                 EntityRetrieveParams.builder()
                     .id("id")
                     .entityId("x")
+                    .resourceId("resourceId")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .build()
@@ -54,6 +55,7 @@ internal class EntityServiceAsyncTest {
             entityServiceAsync.archive(
                 EntityArchiveParams.builder()
                     .id("id")
+                    .resourceId("resourceId")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .addId("user-7f3a0c1d")
@@ -75,6 +77,7 @@ internal class EntityServiceAsyncTest {
             entityServiceAsync.upsert(
                 EntityUpsertParams.builder()
                     .id("id")
+                    .resourceId("resourceId")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .addEntity(

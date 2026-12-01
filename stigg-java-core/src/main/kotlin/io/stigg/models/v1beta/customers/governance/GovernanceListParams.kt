@@ -32,6 +32,7 @@ private constructor(
     private val limit: Long?,
     private val minUtilization: Double?,
     private val order: Order?,
+    private val resourceId: String?,
     private val scope: Scope?,
     private val sortBy: SortBy?,
     private val xAccountId: String?,
@@ -89,6 +90,12 @@ private constructor(
     fun order(): Optional<Order> = Optional.ofNullable(order)
 
     /**
+     * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+     * customer's tree.
+     */
+    fun resourceId(): Optional<String> = Optional.ofNullable(resourceId)
+
+    /**
      * Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or `scoped`
      * (non-empty only).
      */
@@ -133,6 +140,7 @@ private constructor(
         private var limit: Long? = null
         private var minUtilization: Double? = null
         private var order: Order? = null
+        private var resourceId: String? = null
         private var scope: Scope? = null
         private var sortBy: SortBy? = null
         private var xAccountId: String? = null
@@ -152,6 +160,7 @@ private constructor(
             limit = governanceListParams.limit
             minUtilization = governanceListParams.minUtilization
             order = governanceListParams.order
+            resourceId = governanceListParams.resourceId
             scope = governanceListParams.scope
             sortBy = governanceListParams.sortBy
             xAccountId = governanceListParams.xAccountId
@@ -287,6 +296,15 @@ private constructor(
 
         /** Alias for calling [Builder.order] with `order.orElse(null)`. */
         fun order(order: Optional<Order>) = order(order.getOrNull())
+
+        /**
+         * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+         * customer's tree.
+         */
+        fun resourceId(resourceId: String?) = apply { this.resourceId = resourceId }
+
+        /** Alias for calling [Builder.resourceId] with `resourceId.orElse(null)`. */
+        fun resourceId(resourceId: Optional<String>) = resourceId(resourceId.getOrNull())
 
         /**
          * Filter by configuration scope: `all` (default), `nodeWide` (`[]` only), or `scoped`
@@ -432,6 +450,7 @@ private constructor(
                 limit,
                 minUtilization,
                 order,
+                resourceId,
                 scope,
                 sortBy,
                 xAccountId,
@@ -468,6 +487,7 @@ private constructor(
                 limit?.let { put("limit", it.toString()) }
                 minUtilization?.let { put("minUtilization", it.toString()) }
                 order?.let { put("order", it.toString()) }
+                resourceId?.let { put("resourceId", it) }
                 scope?.let { put("scope", it.toString()) }
                 sortBy?.let { put("sortBy", it.toString()) }
                 putAll(additionalQueryParams)
@@ -928,6 +948,7 @@ private constructor(
             limit == other.limit &&
             minUtilization == other.minUtilization &&
             order == other.order &&
+            resourceId == other.resourceId &&
             scope == other.scope &&
             sortBy == other.sortBy &&
             xAccountId == other.xAccountId &&
@@ -948,6 +969,7 @@ private constructor(
             limit,
             minUtilization,
             order,
+            resourceId,
             scope,
             sortBy,
             xAccountId,
@@ -957,5 +979,5 @@ private constructor(
         )
 
     override fun toString() =
-        "GovernanceListParams{id=$id, after=$after, before=$before, currencyIds=$currencyIds, entityIdSearch=$entityIdSearch, entityTypeIds=$entityTypeIds, featureIds=$featureIds, limit=$limit, minUtilization=$minUtilization, order=$order, scope=$scope, sortBy=$sortBy, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "GovernanceListParams{id=$id, after=$after, before=$before, currencyIds=$currencyIds, entityIdSearch=$entityIdSearch, entityTypeIds=$entityTypeIds, featureIds=$featureIds, limit=$limit, minUtilization=$minUtilization, order=$order, resourceId=$resourceId, scope=$scope, sortBy=$sortBy, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

@@ -34,6 +34,7 @@ import kotlin.jvm.optionals.getOrNull
 class AssignmentUpsertParams
 private constructor(
     private val id: String?,
+    private val resourceId: String?,
     private val xAccountId: String?,
     private val xEnvironmentId: String?,
     private val body: Body,
@@ -42,6 +43,12 @@ private constructor(
 ) : Params {
 
     fun id(): Optional<String> = Optional.ofNullable(id)
+
+    /**
+     * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+     * customer's tree.
+     */
+    fun resourceId(): Optional<String> = Optional.ofNullable(resourceId)
 
     fun xAccountId(): Optional<String> = Optional.ofNullable(xAccountId)
 
@@ -89,6 +96,7 @@ private constructor(
     class Builder internal constructor() {
 
         private var id: String? = null
+        private var resourceId: String? = null
         private var xAccountId: String? = null
         private var xEnvironmentId: String? = null
         private var body: Body.Builder = Body.builder()
@@ -98,6 +106,7 @@ private constructor(
         @JvmSynthetic
         internal fun from(assignmentUpsertParams: AssignmentUpsertParams) = apply {
             id = assignmentUpsertParams.id
+            resourceId = assignmentUpsertParams.resourceId
             xAccountId = assignmentUpsertParams.xAccountId
             xEnvironmentId = assignmentUpsertParams.xEnvironmentId
             body = assignmentUpsertParams.body.toBuilder()
@@ -109,6 +118,15 @@ private constructor(
 
         /** Alias for calling [Builder.id] with `id.orElse(null)`. */
         fun id(id: Optional<String>) = id(id.getOrNull())
+
+        /**
+         * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+         * customer's tree.
+         */
+        fun resourceId(resourceId: String?) = apply { this.resourceId = resourceId }
+
+        /** Alias for calling [Builder.resourceId] with `resourceId.orElse(null)`. */
+        fun resourceId(resourceId: Optional<String>) = resourceId(resourceId.getOrNull())
 
         fun xAccountId(xAccountId: String?) = apply { this.xAccountId = xAccountId }
 
@@ -283,6 +301,7 @@ private constructor(
         fun build(): AssignmentUpsertParams =
             AssignmentUpsertParams(
                 id,
+                resourceId,
                 xAccountId,
                 xEnvironmentId,
                 body.build(),
@@ -308,7 +327,13 @@ private constructor(
             }
             .build()
 
-    override fun _queryParams(): QueryParams = additionalQueryParams
+    override fun _queryParams(): QueryParams =
+        QueryParams.builder()
+            .apply {
+                resourceId?.let { put("resourceId", it) }
+                putAll(additionalQueryParams)
+            }
+            .build()
 
     /**
      * Request body for creating or updating capability assignments in bulk for a single customer
@@ -980,6 +1005,7 @@ private constructor(
 
         return other is AssignmentUpsertParams &&
             id == other.id &&
+            resourceId == other.resourceId &&
             xAccountId == other.xAccountId &&
             xEnvironmentId == other.xEnvironmentId &&
             body == other.body &&
@@ -988,8 +1014,16 @@ private constructor(
     }
 
     override fun hashCode(): Int =
-        Objects.hash(id, xAccountId, xEnvironmentId, body, additionalHeaders, additionalQueryParams)
+        Objects.hash(
+            id,
+            resourceId,
+            xAccountId,
+            xEnvironmentId,
+            body,
+            additionalHeaders,
+            additionalQueryParams,
+        )
 
     override fun toString() =
-        "AssignmentUpsertParams{id=$id, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "AssignmentUpsertParams{id=$id, resourceId=$resourceId, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

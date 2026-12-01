@@ -3,6 +3,7 @@
 package io.stigg.models.v1.customers.entities.entitlements
 
 import io.stigg.core.http.Headers
+import io.stigg.core.http.QueryParams
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -12,6 +13,7 @@ internal class EntitlementUpsertParamsTest {
     fun create() {
         EntitlementUpsertParams.builder()
             .id("id")
+            .resourceId("resourceId")
             .xAccountId("X-ACCOUNT-ID")
             .xEnvironmentId("X-ENVIRONMENT-ID")
             .addEntityEntitlement(
@@ -68,6 +70,7 @@ internal class EntitlementUpsertParamsTest {
         val params =
             EntitlementUpsertParams.builder()
                 .id("id")
+                .resourceId("resourceId")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .addEntityEntitlement(
@@ -130,10 +133,73 @@ internal class EntitlementUpsertParamsTest {
     }
 
     @Test
+    fun queryParams() {
+        val params =
+            EntitlementUpsertParams.builder()
+                .id("id")
+                .resourceId("resourceId")
+                .xAccountId("X-ACCOUNT-ID")
+                .xEnvironmentId("X-ENVIRONMENT-ID")
+                .addEntityEntitlement(
+                    EntitlementUpsertParams.EntityEntitlement.builder()
+                        .entityId("workspace-001")
+                        .cadence("P1M")
+                        .currencyId("currencyId")
+                        .featureId("compute-minutes")
+                        .hasSoftLimit(true)
+                        .parentId("parentId")
+                        .addScopeEntityId("NxI")
+                        .usageLimit(1000.0)
+                        .build()
+                )
+                .addEntityEntitlement(
+                    EntitlementUpsertParams.EntityEntitlement.builder()
+                        .entityId("workspace-002")
+                        .cadence("P1M")
+                        .currencyId("cred-type-tokens")
+                        .featureId("featureId")
+                        .hasSoftLimit(true)
+                        .parentId("workspace-001")
+                        .addScopeEntityId("user-1")
+                        .usageLimit(2000.0)
+                        .build()
+                )
+                .build()
+
+        val queryParams = params._queryParams()
+
+        assertThat(queryParams)
+            .isEqualTo(QueryParams.builder().put("resourceId", "resourceId").build())
+    }
+
+    @Test
+    fun queryParamsWithoutOptionalFields() {
+        val params =
+            EntitlementUpsertParams.builder()
+                .id("id")
+                .addEntityEntitlement(
+                    EntitlementUpsertParams.EntityEntitlement.builder()
+                        .entityId("workspace-001")
+                        .build()
+                )
+                .addEntityEntitlement(
+                    EntitlementUpsertParams.EntityEntitlement.builder()
+                        .entityId("workspace-002")
+                        .build()
+                )
+                .build()
+
+        val queryParams = params._queryParams()
+
+        assertThat(queryParams).isEqualTo(QueryParams.builder().build())
+    }
+
+    @Test
     fun body() {
         val params =
             EntitlementUpsertParams.builder()
                 .id("id")
+                .resourceId("resourceId")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .addEntityEntitlement(

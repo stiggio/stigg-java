@@ -3,6 +3,7 @@
 package io.stigg.models.v1.customers.entities
 
 import io.stigg.core.http.Headers
+import io.stigg.core.http.QueryParams
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -12,6 +13,7 @@ internal class EntityArchiveParamsTest {
     fun create() {
         EntityArchiveParams.builder()
             .id("id")
+            .resourceId("resourceId")
             .xAccountId("X-ACCOUNT-ID")
             .xEnvironmentId("X-ENVIRONMENT-ID")
             .addId("user-7f3a0c1d")
@@ -38,6 +40,7 @@ internal class EntityArchiveParamsTest {
         val params =
             EntityArchiveParams.builder()
                 .id("id")
+                .resourceId("resourceId")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .addId("user-7f3a0c1d")
@@ -70,10 +73,43 @@ internal class EntityArchiveParamsTest {
     }
 
     @Test
+    fun queryParams() {
+        val params =
+            EntityArchiveParams.builder()
+                .id("id")
+                .resourceId("resourceId")
+                .xAccountId("X-ACCOUNT-ID")
+                .xEnvironmentId("X-ENVIRONMENT-ID")
+                .addId("user-7f3a0c1d")
+                .addId("user-c4d1b2e9")
+                .build()
+
+        val queryParams = params._queryParams()
+
+        assertThat(queryParams)
+            .isEqualTo(QueryParams.builder().put("resourceId", "resourceId").build())
+    }
+
+    @Test
+    fun queryParamsWithoutOptionalFields() {
+        val params =
+            EntityArchiveParams.builder()
+                .id("id")
+                .addId("user-7f3a0c1d")
+                .addId("user-c4d1b2e9")
+                .build()
+
+        val queryParams = params._queryParams()
+
+        assertThat(queryParams).isEqualTo(QueryParams.builder().build())
+    }
+
+    @Test
     fun body() {
         val params =
             EntityArchiveParams.builder()
                 .id("id")
+                .resourceId("resourceId")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .addId("user-7f3a0c1d")

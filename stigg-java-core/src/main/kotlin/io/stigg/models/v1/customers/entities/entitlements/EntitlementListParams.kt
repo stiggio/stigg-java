@@ -22,6 +22,7 @@ private constructor(
     private val entityId: String?,
     private val featureId: String?,
     private val limit: Long?,
+    private val resourceId: String?,
     private val xAccountId: String?,
     private val xEnvironmentId: String?,
     private val additionalHeaders: Headers,
@@ -54,6 +55,12 @@ private constructor(
     /** Maximum number of items to return */
     fun limit(): Optional<Long> = Optional.ofNullable(limit)
 
+    /**
+     * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+     * customer's tree.
+     */
+    fun resourceId(): Optional<String> = Optional.ofNullable(resourceId)
+
     fun xAccountId(): Optional<String> = Optional.ofNullable(xAccountId)
 
     fun xEnvironmentId(): Optional<String> = Optional.ofNullable(xEnvironmentId)
@@ -84,6 +91,7 @@ private constructor(
         private var entityId: String? = null
         private var featureId: String? = null
         private var limit: Long? = null
+        private var resourceId: String? = null
         private var xAccountId: String? = null
         private var xEnvironmentId: String? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
@@ -98,6 +106,7 @@ private constructor(
             entityId = entitlementListParams.entityId
             featureId = entitlementListParams.featureId
             limit = entitlementListParams.limit
+            resourceId = entitlementListParams.resourceId
             xAccountId = entitlementListParams.xAccountId
             xEnvironmentId = entitlementListParams.xEnvironmentId
             additionalHeaders = entitlementListParams.additionalHeaders.toBuilder()
@@ -157,6 +166,15 @@ private constructor(
 
         /** Alias for calling [Builder.limit] with `limit.orElse(null)`. */
         fun limit(limit: Optional<Long>) = limit(limit.getOrNull())
+
+        /**
+         * The customer's resource (subscription) whose own governance tree to use. Omit to use the
+         * customer's tree.
+         */
+        fun resourceId(resourceId: String?) = apply { this.resourceId = resourceId }
+
+        /** Alias for calling [Builder.resourceId] with `resourceId.orElse(null)`. */
+        fun resourceId(resourceId: Optional<String>) = resourceId(resourceId.getOrNull())
 
         fun xAccountId(xAccountId: String?) = apply { this.xAccountId = xAccountId }
 
@@ -281,6 +299,7 @@ private constructor(
                 entityId,
                 featureId,
                 limit,
+                resourceId,
                 xAccountId,
                 xEnvironmentId,
                 additionalHeaders.build(),
@@ -312,6 +331,7 @@ private constructor(
                 entityId?.let { put("entityId", it) }
                 featureId?.let { put("featureId", it) }
                 limit?.let { put("limit", it.toString()) }
+                resourceId?.let { put("resourceId", it) }
                 putAll(additionalQueryParams)
             }
             .build()
@@ -329,6 +349,7 @@ private constructor(
             entityId == other.entityId &&
             featureId == other.featureId &&
             limit == other.limit &&
+            resourceId == other.resourceId &&
             xAccountId == other.xAccountId &&
             xEnvironmentId == other.xEnvironmentId &&
             additionalHeaders == other.additionalHeaders &&
@@ -344,6 +365,7 @@ private constructor(
             entityId,
             featureId,
             limit,
+            resourceId,
             xAccountId,
             xEnvironmentId,
             additionalHeaders,
@@ -351,5 +373,5 @@ private constructor(
         )
 
     override fun toString() =
-        "EntitlementListParams{id=$id, after=$after, before=$before, currencyId=$currencyId, entityId=$entityId, featureId=$featureId, limit=$limit, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "EntitlementListParams{id=$id, after=$after, before=$before, currencyId=$currencyId, entityId=$entityId, featureId=$featureId, limit=$limit, resourceId=$resourceId, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

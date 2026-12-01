@@ -28,6 +28,7 @@ internal class CustomerServiceTest {
                     .limit(1L)
                     .minUtilization(0.0)
                     .order(CustomerRetrieveGovernanceParams.Order.ASC)
+                    .resourceId("resourceId")
                     .scope(CustomerRetrieveGovernanceParams.Scope.ALL)
                     .sortBy(CustomerRetrieveGovernanceParams.SortBy.UTILIZATION)
                     .xAccountId("X-ACCOUNT-ID")
