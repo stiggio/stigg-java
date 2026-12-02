@@ -15,6 +15,7 @@ import kotlin.jvm.optionals.getOrNull
 class GrantVoidParams
 private constructor(
     private val id: String?,
+    private val idempotencyKey: String?,
     private val xAccountId: String?,
     private val xEnvironmentId: String?,
     private val additionalHeaders: Headers,
@@ -23,6 +24,8 @@ private constructor(
 ) : Params {
 
     fun id(): Optional<String> = Optional.ofNullable(id)
+
+    fun idempotencyKey(): Optional<String> = Optional.ofNullable(idempotencyKey)
 
     fun xAccountId(): Optional<String> = Optional.ofNullable(xAccountId)
 
@@ -51,6 +54,7 @@ private constructor(
     class Builder internal constructor() {
 
         private var id: String? = null
+        private var idempotencyKey: String? = null
         private var xAccountId: String? = null
         private var xEnvironmentId: String? = null
         private var additionalHeaders: Headers.Builder = Headers.builder()
@@ -60,6 +64,7 @@ private constructor(
         @JvmSynthetic
         internal fun from(grantVoidParams: GrantVoidParams) = apply {
             id = grantVoidParams.id
+            idempotencyKey = grantVoidParams.idempotencyKey
             xAccountId = grantVoidParams.xAccountId
             xEnvironmentId = grantVoidParams.xEnvironmentId
             additionalHeaders = grantVoidParams.additionalHeaders.toBuilder()
@@ -71,6 +76,12 @@ private constructor(
 
         /** Alias for calling [Builder.id] with `id.orElse(null)`. */
         fun id(id: Optional<String>) = id(id.getOrNull())
+
+        fun idempotencyKey(idempotencyKey: String?) = apply { this.idempotencyKey = idempotencyKey }
+
+        /** Alias for calling [Builder.idempotencyKey] with `idempotencyKey.orElse(null)`. */
+        fun idempotencyKey(idempotencyKey: Optional<String>) =
+            idempotencyKey(idempotencyKey.getOrNull())
 
         fun xAccountId(xAccountId: String?) = apply { this.xAccountId = xAccountId }
 
@@ -211,6 +222,7 @@ private constructor(
         fun build(): GrantVoidParams =
             GrantVoidParams(
                 id,
+                idempotencyKey,
                 xAccountId,
                 xEnvironmentId,
                 additionalHeaders.build(),
@@ -231,6 +243,7 @@ private constructor(
     override fun _headers(): Headers =
         Headers.builder()
             .apply {
+                idempotencyKey?.let { put("Idempotency-Key", it) }
                 xAccountId?.let { put("X-ACCOUNT-ID", it) }
                 xEnvironmentId?.let { put("X-ENVIRONMENT-ID", it) }
                 putAll(additionalHeaders)
@@ -246,6 +259,7 @@ private constructor(
 
         return other is GrantVoidParams &&
             id == other.id &&
+            idempotencyKey == other.idempotencyKey &&
             xAccountId == other.xAccountId &&
             xEnvironmentId == other.xEnvironmentId &&
             additionalHeaders == other.additionalHeaders &&
@@ -256,6 +270,7 @@ private constructor(
     override fun hashCode(): Int =
         Objects.hash(
             id,
+            idempotencyKey,
             xAccountId,
             xEnvironmentId,
             additionalHeaders,
@@ -264,5 +279,5 @@ private constructor(
         )
 
     override fun toString() =
-        "GrantVoidParams{id=$id, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams, additionalBodyProperties=$additionalBodyProperties}"
+        "GrantVoidParams{id=$id, idempotencyKey=$idempotencyKey, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams, additionalBodyProperties=$additionalBodyProperties}"
 }

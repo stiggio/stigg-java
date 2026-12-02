@@ -22,6 +22,7 @@ internal class GrantServiceAsyncTest {
         val creditGrantResponseFuture =
             grantServiceAsync.create(
                 GrantCreateParams.builder()
+                    .idempotencyKey("Idempotency-Key")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .amount(9007199254.0)
@@ -93,6 +94,7 @@ internal class GrantServiceAsyncTest {
             grantServiceAsync.void_(
                 GrantVoidParams.builder()
                     .id("x")
+                    .idempotencyKey("Idempotency-Key")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .build()
