@@ -47,7 +47,12 @@ private constructor(
     /** Return items that come before this cursor */
     fun before(): Optional<String> = Optional.ofNullable(before)
 
-    /** Filter by currency ID */
+    /**
+     * Filter by currency ID. Optional. When omitted, defaults to the oldest active currency in the
+     * environment by creation date. Archived currencies are excluded from the default. If the
+     * default currency has no usage for this customer, `series` is empty. The response's `currency`
+     * field shows which currency was used
+     */
     fun currencyId(): Optional<String> = Optional.ofNullable(currencyId)
 
     /**
@@ -157,7 +162,12 @@ private constructor(
         /** Alias for calling [Builder.before] with `before.orElse(null)`. */
         fun before(before: Optional<String>) = before(before.getOrNull())
 
-        /** Filter by currency ID */
+        /**
+         * Filter by currency ID. Optional. When omitted, defaults to the oldest active currency in
+         * the environment by creation date. Archived currencies are excluded from the default. If
+         * the default currency has no usage for this customer, `series` is empty. The response's
+         * `currency` field shows which currency was used
+         */
         fun currencyId(currencyId: String?) = apply { this.currencyId = currencyId }
 
         /** Alias for calling [Builder.currencyId] with `currencyId.orElse(null)`. */
