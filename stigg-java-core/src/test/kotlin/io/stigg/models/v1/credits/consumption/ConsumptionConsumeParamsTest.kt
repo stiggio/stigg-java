@@ -13,18 +13,19 @@ internal class ConsumptionConsumeParamsTest {
     @Test
     fun create() {
         ConsumptionConsumeParams.builder()
+            .headerIdempotencyKey("Idempotency-Key")
             .xAccountId("X-ACCOUNT-ID")
             .xEnvironmentId("X-ENVIRONMENT-ID")
             .amount(1.0)
             .currencyId("currencyId")
             .customerId("customerId")
-            .idempotencyKey("x")
             .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
             .dimensions(
                 ConsumptionConsumeParams.Dimensions.builder()
                     .putAdditionalProperty("foo", JsonValue.from("string"))
                     .build()
             )
+            .bodyIdempotencyKey("x")
             .resourceId("resourceId")
             .build()
     }
@@ -33,18 +34,19 @@ internal class ConsumptionConsumeParamsTest {
     fun headers() {
         val params =
             ConsumptionConsumeParams.builder()
+                .headerIdempotencyKey("Idempotency-Key")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .amount(1.0)
                 .currencyId("currencyId")
                 .customerId("customerId")
-                .idempotencyKey("x")
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .dimensions(
                     ConsumptionConsumeParams.Dimensions.builder()
                         .putAdditionalProperty("foo", JsonValue.from("string"))
                         .build()
                 )
+                .bodyIdempotencyKey("x")
                 .resourceId("resourceId")
                 .build()
 
@@ -53,6 +55,7 @@ internal class ConsumptionConsumeParamsTest {
         assertThat(headers)
             .isEqualTo(
                 Headers.builder()
+                    .put("Idempotency-Key", "Idempotency-Key")
                     .put("X-ACCOUNT-ID", "X-ACCOUNT-ID")
                     .put("X-ENVIRONMENT-ID", "X-ENVIRONMENT-ID")
                     .build()
@@ -66,7 +69,6 @@ internal class ConsumptionConsumeParamsTest {
                 .amount(1.0)
                 .currencyId("currencyId")
                 .customerId("customerId")
-                .idempotencyKey("x")
                 .build()
 
         val headers = params._headers()
@@ -78,18 +80,19 @@ internal class ConsumptionConsumeParamsTest {
     fun body() {
         val params =
             ConsumptionConsumeParams.builder()
+                .headerIdempotencyKey("Idempotency-Key")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .amount(1.0)
                 .currencyId("currencyId")
                 .customerId("customerId")
-                .idempotencyKey("x")
                 .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                 .dimensions(
                     ConsumptionConsumeParams.Dimensions.builder()
                         .putAdditionalProperty("foo", JsonValue.from("string"))
                         .build()
                 )
+                .bodyIdempotencyKey("x")
                 .resourceId("resourceId")
                 .build()
 
@@ -98,7 +101,6 @@ internal class ConsumptionConsumeParamsTest {
         assertThat(body.amount()).isEqualTo(1.0)
         assertThat(body.currencyId()).isEqualTo("currencyId")
         assertThat(body.customerId()).isEqualTo("customerId")
-        assertThat(body.idempotencyKey()).isEqualTo("x")
         assertThat(body.createdAt()).contains(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
         assertThat(body.dimensions())
             .contains(
@@ -106,6 +108,7 @@ internal class ConsumptionConsumeParamsTest {
                     .putAdditionalProperty("foo", JsonValue.from("string"))
                     .build()
             )
+        assertThat(body.bodyIdempotencyKey()).contains("x")
         assertThat(body.resourceId()).contains("resourceId")
     }
 
@@ -116,7 +119,6 @@ internal class ConsumptionConsumeParamsTest {
                 .amount(1.0)
                 .currencyId("currencyId")
                 .customerId("customerId")
-                .idempotencyKey("x")
                 .build()
 
         val body = params._body()
@@ -124,6 +126,5 @@ internal class ConsumptionConsumeParamsTest {
         assertThat(body.amount()).isEqualTo(1.0)
         assertThat(body.currencyId()).isEqualTo("currencyId")
         assertThat(body.customerId()).isEqualTo("customerId")
-        assertThat(body.idempotencyKey()).isEqualTo("x")
     }
 }

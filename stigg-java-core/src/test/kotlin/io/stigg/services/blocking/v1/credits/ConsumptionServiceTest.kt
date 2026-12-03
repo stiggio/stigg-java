@@ -21,18 +21,19 @@ internal class ConsumptionServiceTest {
         val response =
             consumptionService.consume(
                 ConsumptionConsumeParams.builder()
+                    .headerIdempotencyKey("Idempotency-Key")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .amount(1.0)
                     .currencyId("currencyId")
                     .customerId("customerId")
-                    .idempotencyKey("x")
                     .createdAt(OffsetDateTime.parse("2019-12-27T18:11:19.117Z"))
                     .dimensions(
                         ConsumptionConsumeParams.Dimensions.builder()
                             .putAdditionalProperty("foo", JsonValue.from("string"))
                             .build()
                     )
+                    .bodyIdempotencyKey("x")
                     .resourceId("resourceId")
                     .build()
             )

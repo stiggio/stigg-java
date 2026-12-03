@@ -483,7 +483,7 @@ private constructor(
             "Body{consumptions=$consumptions, additionalProperties=$additionalProperties}"
     }
 
-    /** Request body for consuming credits directly from a wallet */
+    /** A single credit consumption in an asynchronous batch */
     class Consumption
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
