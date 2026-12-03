@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.0-beta.61](https://github.com/stiggio/stigg-java/compare/v0.1.0-beta.60...v0.1.0-beta.61) (2026-12-03)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([9741bc4](https://github.com/stiggio/stigg-java/commit/9741bc44b94064641584a321b663d634a1b93998))
+* sync OpenAPI spec from stigg-api ([c901065](https://github.com/stiggio/stigg-java/commit/c901065546216ad5a16717552ff558f3d6869813))
+
+
+### Chores
+
+* align README version references with the release manifest for stlc codegen ([9cfbb1e](https://github.com/stiggio/stigg-java/commit/9cfbb1ed3dc2305696462af811e0c876098c712c))
+
 ## [0.1.0-beta.60](https://github.com/stiggio/stigg-java/compare/v0.1.0-beta.59...v0.1.0-beta.60) (2026-11-26)
 
 
