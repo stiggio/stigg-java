@@ -508,6 +508,7 @@ private constructor(
                     .sleeper(sleeper)
                     .clock(clock)
                     .maxRetries(maxRetries)
+                    .idempotencyHeader("Idempotency-Key")
                     .build(),
                 checkJacksonVersionCompatibility,
                 jsonMapper,

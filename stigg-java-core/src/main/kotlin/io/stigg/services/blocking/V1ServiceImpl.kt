@@ -35,6 +35,8 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
         WithRawResponseImpl(clientOptions)
     }
 
+    private val plans: PlanService by lazy { PlanServiceImpl(clientOptions) }
+
     private val customers: CustomerService by lazy { CustomerServiceImpl(clientOptions) }
 
     private val subscriptions: SubscriptionService by lazy {
@@ -51,8 +53,6 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
 
     private val addons: AddonService by lazy { AddonServiceImpl(clientOptions) }
 
-    private val plans: PlanService by lazy { PlanServiceImpl(clientOptions) }
-
     private val usage: UsageService by lazy { UsageServiceImpl(clientOptions) }
 
     private val products: ProductService by lazy { ProductServiceImpl(clientOptions) }
@@ -65,6 +65,9 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
 
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): V1Service =
         V1ServiceImpl(clientOptions.toBuilder().apply(modifier::accept).build())
+
+    /** Operations related to plans */
+    override fun plans(): PlanService = plans
 
     override fun customers(): CustomerService = customers
 
@@ -84,9 +87,6 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
     /** Operations related to addons */
     override fun addons(): AddonService = addons
 
-    /** Operations related to plans */
-    override fun plans(): PlanService = plans
-
     /** Operations related to usage & metering */
     override fun usage(): UsageService = usage
 
@@ -99,6 +99,10 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
 
     class WithRawResponseImpl internal constructor(private val clientOptions: ClientOptions) :
         V1Service.WithRawResponse {
+
+        private val plans: PlanService.WithRawResponse by lazy {
+            PlanServiceImpl.WithRawResponseImpl(clientOptions)
+        }
 
         private val customers: CustomerService.WithRawResponse by lazy {
             CustomerServiceImpl.WithRawResponseImpl(clientOptions)
@@ -128,10 +132,6 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
             AddonServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
-        private val plans: PlanService.WithRawResponse by lazy {
-            PlanServiceImpl.WithRawResponseImpl(clientOptions)
-        }
-
         private val usage: UsageService.WithRawResponse by lazy {
             UsageServiceImpl.WithRawResponseImpl(clientOptions)
         }
@@ -155,6 +155,9 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
                 clientOptions.toBuilder().apply(modifier::accept).build()
             )
 
+        /** Operations related to plans */
+        override fun plans(): PlanService.WithRawResponse = plans
+
         override fun customers(): CustomerService.WithRawResponse = customers
 
         override fun subscriptions(): SubscriptionService.WithRawResponse = subscriptions
@@ -172,9 +175,6 @@ class V1ServiceImpl internal constructor(private val clientOptions: ClientOption
 
         /** Operations related to addons */
         override fun addons(): AddonService.WithRawResponse = addons
-
-        /** Operations related to plans */
-        override fun plans(): PlanService.WithRawResponse = plans
 
         /** Operations related to usage & metering */
         override fun usage(): UsageService.WithRawResponse = usage

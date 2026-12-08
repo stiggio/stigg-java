@@ -31,6 +31,9 @@ interface V1Service {
      */
     fun withOptions(modifier: Consumer<ClientOptions.Builder>): V1Service
 
+    /** Operations related to plans */
+    fun plans(): PlanService
+
     fun customers(): CustomerService
 
     fun subscriptions(): SubscriptionService
@@ -48,9 +51,6 @@ interface V1Service {
 
     /** Operations related to addons */
     fun addons(): AddonService
-
-    /** Operations related to plans */
-    fun plans(): PlanService
 
     /** Operations related to usage & metering */
     fun usage(): UsageService
@@ -72,6 +72,9 @@ interface V1Service {
          */
         fun withOptions(modifier: Consumer<ClientOptions.Builder>): V1Service.WithRawResponse
 
+        /** Operations related to plans */
+        fun plans(): PlanService.WithRawResponse
+
         fun customers(): CustomerService.WithRawResponse
 
         fun subscriptions(): SubscriptionService.WithRawResponse
@@ -89,9 +92,6 @@ interface V1Service {
 
         /** Operations related to addons */
         fun addons(): AddonService.WithRawResponse
-
-        /** Operations related to plans */
-        fun plans(): PlanService.WithRawResponse
 
         /** Operations related to usage & metering */
         fun usage(): UsageService.WithRawResponse

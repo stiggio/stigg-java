@@ -13,7 +13,6 @@ internal class ConsumptionConsumeParamsTest {
     @Test
     fun create() {
         ConsumptionConsumeParams.builder()
-            .headerIdempotencyKey("Idempotency-Key")
             .xAccountId("X-ACCOUNT-ID")
             .xEnvironmentId("X-ENVIRONMENT-ID")
             .amount(1.0)
@@ -25,7 +24,7 @@ internal class ConsumptionConsumeParamsTest {
                     .putAdditionalProperty("foo", JsonValue.from("string"))
                     .build()
             )
-            .bodyIdempotencyKey("x")
+            .idempotencyKey("x")
             .resourceId("resourceId")
             .build()
     }
@@ -34,7 +33,6 @@ internal class ConsumptionConsumeParamsTest {
     fun headers() {
         val params =
             ConsumptionConsumeParams.builder()
-                .headerIdempotencyKey("Idempotency-Key")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .amount(1.0)
@@ -46,7 +44,7 @@ internal class ConsumptionConsumeParamsTest {
                         .putAdditionalProperty("foo", JsonValue.from("string"))
                         .build()
                 )
-                .bodyIdempotencyKey("x")
+                .idempotencyKey("x")
                 .resourceId("resourceId")
                 .build()
 
@@ -55,7 +53,6 @@ internal class ConsumptionConsumeParamsTest {
         assertThat(headers)
             .isEqualTo(
                 Headers.builder()
-                    .put("Idempotency-Key", "Idempotency-Key")
                     .put("X-ACCOUNT-ID", "X-ACCOUNT-ID")
                     .put("X-ENVIRONMENT-ID", "X-ENVIRONMENT-ID")
                     .build()
@@ -80,7 +77,6 @@ internal class ConsumptionConsumeParamsTest {
     fun body() {
         val params =
             ConsumptionConsumeParams.builder()
-                .headerIdempotencyKey("Idempotency-Key")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .amount(1.0)
@@ -92,7 +88,7 @@ internal class ConsumptionConsumeParamsTest {
                         .putAdditionalProperty("foo", JsonValue.from("string"))
                         .build()
                 )
-                .bodyIdempotencyKey("x")
+                .idempotencyKey("x")
                 .resourceId("resourceId")
                 .build()
 
@@ -108,7 +104,7 @@ internal class ConsumptionConsumeParamsTest {
                     .putAdditionalProperty("foo", JsonValue.from("string"))
                     .build()
             )
-        assertThat(body.bodyIdempotencyKey()).contains("x")
+        assertThat(body.idempotencyKey()).contains("x")
         assertThat(body.resourceId()).contains("resourceId")
     }
 

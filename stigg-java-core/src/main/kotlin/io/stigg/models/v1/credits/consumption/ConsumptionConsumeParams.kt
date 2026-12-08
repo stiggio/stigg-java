@@ -28,15 +28,12 @@ import kotlin.jvm.optionals.getOrNull
  */
 class ConsumptionConsumeParams
 private constructor(
-    private val headerIdempotencyKey: String?,
     private val xAccountId: String?,
     private val xEnvironmentId: String?,
     private val body: Body,
     private val additionalHeaders: Headers,
     private val additionalQueryParams: QueryParams,
 ) : Params {
-
-    fun headerIdempotencyKey(): Optional<String> = Optional.ofNullable(headerIdempotencyKey)
 
     fun xAccountId(): Optional<String> = Optional.ofNullable(xAccountId)
 
@@ -89,7 +86,7 @@ private constructor(
      * @throws StiggInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
      */
-    @Deprecated("deprecated") fun bodyIdempotencyKey(): Optional<String> = body.bodyIdempotencyKey()
+    @Deprecated("deprecated") fun idempotencyKey(): Optional<String> = body.idempotencyKey()
 
     /**
      * Optional resource the consumption is attributed to
@@ -135,13 +132,11 @@ private constructor(
     fun _dimensions(): JsonField<Dimensions> = body._dimensions()
 
     /**
-     * Returns the raw JSON value of [bodyIdempotencyKey].
+     * Returns the raw JSON value of [idempotencyKey].
      *
-     * Unlike [bodyIdempotencyKey], this method doesn't throw if the JSON field has an unexpected
-     * type.
+     * Unlike [idempotencyKey], this method doesn't throw if the JSON field has an unexpected type.
      */
-    @Deprecated("deprecated")
-    fun _bodyIdempotencyKey(): JsonField<String> = body._bodyIdempotencyKey()
+    @Deprecated("deprecated") fun _idempotencyKey(): JsonField<String> = body._idempotencyKey()
 
     /**
      * Returns the raw JSON value of [resourceId].
@@ -178,7 +173,6 @@ private constructor(
     /** A builder for [ConsumptionConsumeParams]. */
     class Builder internal constructor() {
 
-        private var headerIdempotencyKey: String? = null
         private var xAccountId: String? = null
         private var xEnvironmentId: String? = null
         private var body: Body.Builder = Body.builder()
@@ -187,24 +181,12 @@ private constructor(
 
         @JvmSynthetic
         internal fun from(consumptionConsumeParams: ConsumptionConsumeParams) = apply {
-            headerIdempotencyKey = consumptionConsumeParams.headerIdempotencyKey
             xAccountId = consumptionConsumeParams.xAccountId
             xEnvironmentId = consumptionConsumeParams.xEnvironmentId
             body = consumptionConsumeParams.body.toBuilder()
             additionalHeaders = consumptionConsumeParams.additionalHeaders.toBuilder()
             additionalQueryParams = consumptionConsumeParams.additionalQueryParams.toBuilder()
         }
-
-        fun headerIdempotencyKey(headerIdempotencyKey: String?) = apply {
-            this.headerIdempotencyKey = headerIdempotencyKey
-        }
-
-        /**
-         * Alias for calling [Builder.headerIdempotencyKey] with
-         * `headerIdempotencyKey.orElse(null)`.
-         */
-        fun headerIdempotencyKey(headerIdempotencyKey: Optional<String>) =
-            headerIdempotencyKey(headerIdempotencyKey.getOrNull())
 
         fun xAccountId(xAccountId: String?) = apply { this.xAccountId = xAccountId }
 
@@ -295,20 +277,18 @@ private constructor(
          * consumption. A request must send this key or the header.
          */
         @Deprecated("deprecated")
-        fun bodyIdempotencyKey(bodyIdempotencyKey: String) = apply {
-            body.bodyIdempotencyKey(bodyIdempotencyKey)
-        }
+        fun idempotencyKey(idempotencyKey: String) = apply { body.idempotencyKey(idempotencyKey) }
 
         /**
-         * Sets [Builder.bodyIdempotencyKey] to an arbitrary JSON value.
+         * Sets [Builder.idempotencyKey] to an arbitrary JSON value.
          *
-         * You should usually call [Builder.bodyIdempotencyKey] with a well-typed [String] value
+         * You should usually call [Builder.idempotencyKey] with a well-typed [String] value
          * instead. This method is primarily for setting the field to an undocumented or not yet
          * supported value.
          */
         @Deprecated("deprecated")
-        fun bodyIdempotencyKey(bodyIdempotencyKey: JsonField<String>) = apply {
-            body.bodyIdempotencyKey(bodyIdempotencyKey)
+        fun idempotencyKey(idempotencyKey: JsonField<String>) = apply {
+            body.idempotencyKey(idempotencyKey)
         }
 
         /** Optional resource the consumption is attributed to */
@@ -456,7 +436,6 @@ private constructor(
          */
         fun build(): ConsumptionConsumeParams =
             ConsumptionConsumeParams(
-                headerIdempotencyKey,
                 xAccountId,
                 xEnvironmentId,
                 body.build(),
@@ -470,7 +449,6 @@ private constructor(
     override fun _headers(): Headers =
         Headers.builder()
             .apply {
-                headerIdempotencyKey?.let { put("Idempotency-Key", it) }
                 xAccountId?.let { put("X-ACCOUNT-ID", it) }
                 xEnvironmentId?.let { put("X-ENVIRONMENT-ID", it) }
                 putAll(additionalHeaders)
@@ -488,7 +466,7 @@ private constructor(
         private val customerId: JsonField<String>,
         private val createdAt: JsonField<OffsetDateTime>,
         private val dimensions: JsonField<Dimensions>,
-        private val bodyIdempotencyKey: JsonField<String>,
+        private val idempotencyKey: JsonField<String>,
         private val resourceId: JsonField<String>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
@@ -510,7 +488,7 @@ private constructor(
             dimensions: JsonField<Dimensions> = JsonMissing.of(),
             @JsonProperty("idempotencyKey")
             @ExcludeMissing
-            bodyIdempotencyKey: JsonField<String> = JsonMissing.of(),
+            idempotencyKey: JsonField<String> = JsonMissing.of(),
             @JsonProperty("resourceId")
             @ExcludeMissing
             resourceId: JsonField<String> = JsonMissing.of(),
@@ -520,7 +498,7 @@ private constructor(
             customerId,
             createdAt,
             dimensions,
-            bodyIdempotencyKey,
+            idempotencyKey,
             resourceId,
             mutableMapOf(),
         )
@@ -573,8 +551,7 @@ private constructor(
          *   server responded with an unexpected value).
          */
         @Deprecated("deprecated")
-        fun bodyIdempotencyKey(): Optional<String> =
-            bodyIdempotencyKey.getOptional("idempotencyKey")
+        fun idempotencyKey(): Optional<String> = idempotencyKey.getOptional("idempotencyKey")
 
         /**
          * Optional resource the consumption is attributed to
@@ -628,15 +605,15 @@ private constructor(
         fun _dimensions(): JsonField<Dimensions> = dimensions
 
         /**
-         * Returns the raw JSON value of [bodyIdempotencyKey].
+         * Returns the raw JSON value of [idempotencyKey].
          *
-         * Unlike [bodyIdempotencyKey], this method doesn't throw if the JSON field has an
-         * unexpected type.
+         * Unlike [idempotencyKey], this method doesn't throw if the JSON field has an unexpected
+         * type.
          */
         @Deprecated("deprecated")
         @JsonProperty("idempotencyKey")
         @ExcludeMissing
-        fun _bodyIdempotencyKey(): JsonField<String> = bodyIdempotencyKey
+        fun _idempotencyKey(): JsonField<String> = idempotencyKey
 
         /**
          * Returns the raw JSON value of [resourceId].
@@ -682,7 +659,7 @@ private constructor(
             private var customerId: JsonField<String>? = null
             private var createdAt: JsonField<OffsetDateTime> = JsonMissing.of()
             private var dimensions: JsonField<Dimensions> = JsonMissing.of()
-            private var bodyIdempotencyKey: JsonField<String> = JsonMissing.of()
+            private var idempotencyKey: JsonField<String> = JsonMissing.of()
             private var resourceId: JsonField<String> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -693,7 +670,7 @@ private constructor(
                 customerId = body.customerId
                 createdAt = body.createdAt
                 dimensions = body.dimensions
-                bodyIdempotencyKey = body.bodyIdempotencyKey
+                idempotencyKey = body.idempotencyKey
                 resourceId = body.resourceId
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
@@ -767,19 +744,19 @@ private constructor(
              * the consumption. A request must send this key or the header.
              */
             @Deprecated("deprecated")
-            fun bodyIdempotencyKey(bodyIdempotencyKey: String) =
-                bodyIdempotencyKey(JsonField.of(bodyIdempotencyKey))
+            fun idempotencyKey(idempotencyKey: String) =
+                idempotencyKey(JsonField.of(idempotencyKey))
 
             /**
-             * Sets [Builder.bodyIdempotencyKey] to an arbitrary JSON value.
+             * Sets [Builder.idempotencyKey] to an arbitrary JSON value.
              *
-             * You should usually call [Builder.bodyIdempotencyKey] with a well-typed [String] value
+             * You should usually call [Builder.idempotencyKey] with a well-typed [String] value
              * instead. This method is primarily for setting the field to an undocumented or not yet
              * supported value.
              */
             @Deprecated("deprecated")
-            fun bodyIdempotencyKey(bodyIdempotencyKey: JsonField<String>) = apply {
-                this.bodyIdempotencyKey = bodyIdempotencyKey
+            fun idempotencyKey(idempotencyKey: JsonField<String>) = apply {
+                this.idempotencyKey = idempotencyKey
             }
 
             /** Optional resource the consumption is attributed to */
@@ -834,7 +811,7 @@ private constructor(
                     checkRequired("customerId", customerId),
                     createdAt,
                     dimensions,
-                    bodyIdempotencyKey,
+                    idempotencyKey,
                     resourceId,
                     additionalProperties.toMutableMap(),
                 )
@@ -861,7 +838,7 @@ private constructor(
             customerId()
             createdAt()
             dimensions().ifPresent { it.validate() }
-            bodyIdempotencyKey()
+            idempotencyKey()
             resourceId()
             validated = true
         }
@@ -887,7 +864,7 @@ private constructor(
                 (if (customerId.asKnown().isPresent) 1 else 0) +
                 (if (createdAt.asKnown().isPresent) 1 else 0) +
                 (dimensions.asKnown().getOrNull()?.validity() ?: 0) +
-                (if (bodyIdempotencyKey.asKnown().isPresent) 1 else 0) +
+                (if (idempotencyKey.asKnown().isPresent) 1 else 0) +
                 (if (resourceId.asKnown().isPresent) 1 else 0)
 
         override fun equals(other: Any?): Boolean {
@@ -901,7 +878,7 @@ private constructor(
                 customerId == other.customerId &&
                 createdAt == other.createdAt &&
                 dimensions == other.dimensions &&
-                bodyIdempotencyKey == other.bodyIdempotencyKey &&
+                idempotencyKey == other.idempotencyKey &&
                 resourceId == other.resourceId &&
                 additionalProperties == other.additionalProperties
         }
@@ -913,7 +890,7 @@ private constructor(
                 customerId,
                 createdAt,
                 dimensions,
-                bodyIdempotencyKey,
+                idempotencyKey,
                 resourceId,
                 additionalProperties,
             )
@@ -922,7 +899,7 @@ private constructor(
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{amount=$amount, currencyId=$currencyId, customerId=$customerId, createdAt=$createdAt, dimensions=$dimensions, bodyIdempotencyKey=$bodyIdempotencyKey, resourceId=$resourceId, additionalProperties=$additionalProperties}"
+            "Body{amount=$amount, currencyId=$currencyId, customerId=$customerId, createdAt=$createdAt, dimensions=$dimensions, idempotencyKey=$idempotencyKey, resourceId=$resourceId, additionalProperties=$additionalProperties}"
     }
 
     /** Optional dimensions describing the consumption */
@@ -1040,7 +1017,6 @@ private constructor(
         }
 
         return other is ConsumptionConsumeParams &&
-            headerIdempotencyKey == other.headerIdempotencyKey &&
             xAccountId == other.xAccountId &&
             xEnvironmentId == other.xEnvironmentId &&
             body == other.body &&
@@ -1049,15 +1025,8 @@ private constructor(
     }
 
     override fun hashCode(): Int =
-        Objects.hash(
-            headerIdempotencyKey,
-            xAccountId,
-            xEnvironmentId,
-            body,
-            additionalHeaders,
-            additionalQueryParams,
-        )
+        Objects.hash(xAccountId, xEnvironmentId, body, additionalHeaders, additionalQueryParams)
 
     override fun toString() =
-        "ConsumptionConsumeParams{headerIdempotencyKey=$headerIdempotencyKey, xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
+        "ConsumptionConsumeParams{xAccountId=$xAccountId, xEnvironmentId=$xEnvironmentId, body=$body, additionalHeaders=$additionalHeaders, additionalQueryParams=$additionalQueryParams}"
 }

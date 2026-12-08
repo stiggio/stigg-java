@@ -36,6 +36,8 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
         WithRawResponseImpl(clientOptions)
     }
 
+    private val plans: PlanServiceAsync by lazy { PlanServiceAsyncImpl(clientOptions) }
+
     private val customers: CustomerServiceAsync by lazy { CustomerServiceAsyncImpl(clientOptions) }
 
     private val subscriptions: SubscriptionServiceAsync by lazy {
@@ -52,8 +54,6 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
 
     private val addons: AddonServiceAsync by lazy { AddonServiceAsyncImpl(clientOptions) }
 
-    private val plans: PlanServiceAsync by lazy { PlanServiceAsyncImpl(clientOptions) }
-
     private val usage: UsageServiceAsync by lazy { UsageServiceAsyncImpl(clientOptions) }
 
     private val products: ProductServiceAsync by lazy { ProductServiceAsyncImpl(clientOptions) }
@@ -68,6 +68,9 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
 
     override fun withOptions(modifier: Consumer<ClientOptions.Builder>): V1ServiceAsync =
         V1ServiceAsyncImpl(clientOptions.toBuilder().apply(modifier::accept).build())
+
+    /** Operations related to plans */
+    override fun plans(): PlanServiceAsync = plans
 
     override fun customers(): CustomerServiceAsync = customers
 
@@ -87,9 +90,6 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
     /** Operations related to addons */
     override fun addons(): AddonServiceAsync = addons
 
-    /** Operations related to plans */
-    override fun plans(): PlanServiceAsync = plans
-
     /** Operations related to usage & metering */
     override fun usage(): UsageServiceAsync = usage
 
@@ -102,6 +102,10 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
 
     class WithRawResponseImpl internal constructor(private val clientOptions: ClientOptions) :
         V1ServiceAsync.WithRawResponse {
+
+        private val plans: PlanServiceAsync.WithRawResponse by lazy {
+            PlanServiceAsyncImpl.WithRawResponseImpl(clientOptions)
+        }
 
         private val customers: CustomerServiceAsync.WithRawResponse by lazy {
             CustomerServiceAsyncImpl.WithRawResponseImpl(clientOptions)
@@ -131,10 +135,6 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
             AddonServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
 
-        private val plans: PlanServiceAsync.WithRawResponse by lazy {
-            PlanServiceAsyncImpl.WithRawResponseImpl(clientOptions)
-        }
-
         private val usage: UsageServiceAsync.WithRawResponse by lazy {
             UsageServiceAsyncImpl.WithRawResponseImpl(clientOptions)
         }
@@ -158,6 +158,9 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
                 clientOptions.toBuilder().apply(modifier::accept).build()
             )
 
+        /** Operations related to plans */
+        override fun plans(): PlanServiceAsync.WithRawResponse = plans
+
         override fun customers(): CustomerServiceAsync.WithRawResponse = customers
 
         override fun subscriptions(): SubscriptionServiceAsync.WithRawResponse = subscriptions
@@ -175,9 +178,6 @@ class V1ServiceAsyncImpl internal constructor(private val clientOptions: ClientO
 
         /** Operations related to addons */
         override fun addons(): AddonServiceAsync.WithRawResponse = addons
-
-        /** Operations related to plans */
-        override fun plans(): PlanServiceAsync.WithRawResponse = plans
 
         /** Operations related to usage & metering */
         override fun usage(): UsageServiceAsync.WithRawResponse = usage

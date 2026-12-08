@@ -13,7 +13,6 @@ internal class GrantCreateParamsTest {
     @Test
     fun create() {
         GrantCreateParams.builder()
-            .idempotencyKey("Idempotency-Key")
             .xAccountId("X-ACCOUNT-ID")
             .xEnvironmentId("X-ENVIRONMENT-ID")
             .amount(9007199254.0)
@@ -62,7 +61,6 @@ internal class GrantCreateParamsTest {
     fun headers() {
         val params =
             GrantCreateParams.builder()
-                .idempotencyKey("Idempotency-Key")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .amount(9007199254.0)
@@ -111,7 +109,6 @@ internal class GrantCreateParamsTest {
         assertThat(headers)
             .isEqualTo(
                 Headers.builder()
-                    .put("Idempotency-Key", "Idempotency-Key")
                     .put("X-ACCOUNT-ID", "X-ACCOUNT-ID")
                     .put("X-ENVIRONMENT-ID", "X-ENVIRONMENT-ID")
                     .build()
@@ -138,7 +135,6 @@ internal class GrantCreateParamsTest {
     fun body() {
         val params =
             GrantCreateParams.builder()
-                .idempotencyKey("Idempotency-Key")
                 .xAccountId("X-ACCOUNT-ID")
                 .xEnvironmentId("X-ENVIRONMENT-ID")
                 .amount(9007199254.0)

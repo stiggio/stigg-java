@@ -21,7 +21,6 @@ internal class ConsumptionServiceAsyncTest {
         val responseFuture =
             consumptionServiceAsync.consume(
                 ConsumptionConsumeParams.builder()
-                    .headerIdempotencyKey("Idempotency-Key")
                     .xAccountId("X-ACCOUNT-ID")
                     .xEnvironmentId("X-ENVIRONMENT-ID")
                     .amount(1.0)
@@ -33,7 +32,7 @@ internal class ConsumptionServiceAsyncTest {
                             .putAdditionalProperty("foo", JsonValue.from("string"))
                             .build()
                     )
-                    .bodyIdempotencyKey("x")
+                    .idempotencyKey("x")
                     .resourceId("resourceId")
                     .build()
             )
