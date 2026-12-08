@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.1.0-beta.62](https://github.com/stiggio/stigg-java/compare/v0.1.0-beta.61...v0.1.0-beta.62) (2026-12-08)
+
+
+### Features
+
+* send an Idempotency-Key header on writes ([d2a6bf3](https://github.com/stiggio/stigg-java/commit/d2a6bf37881cf79eb75cc7239d9403e2c94c1e83))
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([ca7ad08](https://github.com/stiggio/stigg-java/commit/ca7ad08684deccc6bc7d0f2fd1afaa85f40fdc6b))
+* sync OpenAPI spec from stigg-api ([a77cca6](https://github.com/stiggio/stigg-java/commit/a77cca6378bdb64ec60497acf16b4abb6943d4de))
+
+
+### Chores
+
+* align README version references with the release manifest for stlc codegen ([9cf73bb](https://github.com/stiggio/stigg-java/commit/9cf73bba0d671fd84b3b9e84f748c3caf7d2401f))
+
 ## [0.1.0-beta.61](https://github.com/stiggio/stigg-java/compare/v0.1.0-beta.60...v0.1.0-beta.61) (2026-12-03)
 
 
