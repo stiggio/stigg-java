@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-beta.63](https://github.com/stiggio/stigg-java/compare/v0.1.0-beta.62...v0.1.0-beta.63) (2026-12-09)
+
+
+### Chores
+
+* align README version references with the release manifest for stlc codegen ([16c76f4](https://github.com/stiggio/stigg-java/commit/16c76f457a62d5e525da021fae8b205c54fff5d0))
+
 ## [0.1.0-beta.62](https://github.com/stiggio/stigg-java/compare/v0.1.0-beta.61...v0.1.0-beta.62) (2026-12-08)
 
 
